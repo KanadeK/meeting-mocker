@@ -1,6 +1,7 @@
 {
   "name": "meeting-mocker",
   "version": "0.1.0",
+  "type": "module",
   "private": false,
   "description": "Turn meeting notes into editable low-fidelity prototypes, schemas, tickets, and acceptance drafts.",
   "license": "MIT",
