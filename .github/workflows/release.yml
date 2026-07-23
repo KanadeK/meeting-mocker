@@ -1,0 +1,66 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Verify and publish release assets
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: write
+
+    steps:
+      - name: Check out complete history
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build and smoke-test release archives
+        run: npm run package
+
+      - name: Run complete release gate
+        run: npm run release-check
+
+      - name: Upload verified workflow artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: meeting-mocker-${{ github.ref_name }}
+          path: dist-release/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Create or refresh GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "${TAG}" > /dev/null 2>&1; then
+            gh release upload "${TAG}" dist-release/* --clobber
+          else
+            gh release create "${TAG}" dist-release/* \
+              --verify-tag \
+              --title "${TAG}" \
+              --generate-notes
+          fi

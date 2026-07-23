@@ -5,6 +5,15 @@
   "private": false,
   "description": "Turn meeting notes into editable low-fidelity prototypes, schemas, tickets, and acceptance drafts.",
   "license": "MIT",
+  "author": "KanadeK",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KanadeK/meeting-mocker.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KanadeK/meeting-mocker/issues"
+  },
+  "packageManager": "npm@11.16.0",
   "engines": {
     "node": ">=24.0.0"
   },
@@ -24,7 +33,7 @@
     "demo": "tsx scripts/demo.ts",
     "benchmark": "tsx scripts/benchmark.ts",
     "capture:demo": "tsx scripts/capture-demo.ts",
-    "package": "tsx scripts/package-release.ts",
+    "package": "npm run build && tsx scripts/package-release.ts",
     "scan:secrets": "tsx scripts/secret-scan.ts",
     "release-check": "tsx scripts/release-check.ts"
   },
