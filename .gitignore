@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+coverage/
+dist-release/
+demo-output/
+playwright-report/
+test-results/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.log
+*.sqlite
+*.sqlite3

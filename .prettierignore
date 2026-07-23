@@ -1,0 +1,8 @@
+.next
+out
+coverage
+dist-release
+demo-output
+playwright-report
+test-results
+package-lock.json

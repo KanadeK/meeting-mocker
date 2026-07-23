@@ -1,0 +1,70 @@
+:root {
+  color-scheme: light dark;
+  --surface: #f4f2ed;
+  --surface-raised: #fffdf8;
+  --ink: #1f2524;
+  --muted: #5f6966;
+  --accent: #b74b2a;
+  --line: #ccd0ca;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--surface);
+}
+
+body {
+  min-height: 100dvh;
+  margin: 0;
+  color: var(--ink);
+  background: var(--surface);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.setup-shell {
+  display: grid;
+  min-height: 100dvh;
+  align-content: center;
+  gap: 1rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.setup-shell h1 {
+  max-width: 11ch;
+  margin: 0;
+  font-size: clamp(3rem, 10vw, 7rem);
+  letter-spacing: -0.06em;
+  line-height: 0.92;
+}
+
+.setup-shell p {
+  max-width: 48rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.setup-kicker {
+  color: var(--accent) !important;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #171b1a;
+    --surface-raised: #202624;
+    --ink: #f0eee7;
+    --muted: #aeb7b3;
+    --accent: #ef7954;
+    --line: #3a4541;
+  }
+}
