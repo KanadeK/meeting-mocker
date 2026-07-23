@@ -69,3 +69,84 @@ export function renameEntity(project: Project, entityId: string, newLabel: strin
 
   return ProjectSchema.parse(updated);
 }
+
+function requiredDraft(value: string, fieldName: string): string {
+  const trimmed = value.trim();
+  if (!trimmed) {
+    throw new Error(`${fieldName} cannot be empty.`);
+  }
+  return trimmed;
+}
+
+export function updatePageDraft(
+  project: Project,
+  pageId: string,
+  patch: Partial<Pick<Project["pages"][number], "title" | "description" | "navigationLabel">>,
+): Project {
+  const updated = structuredClone(project);
+  const page = updated.pages.find((candidate) => candidate.id === pageId);
+  if (!page) throw new Error(`Page ${pageId} was not found.`);
+
+  if (patch.title !== undefined) {
+    page.title = requiredDraft(patch.title, "Page title");
+    page.label = page.title;
+    page.route = `/${slugify(page.title)}`;
+  }
+  if (patch.description !== undefined) {
+    page.description = requiredDraft(patch.description, "Page description");
+  }
+  if (patch.navigationLabel !== undefined) {
+    page.navigationLabel = requiredDraft(patch.navigationLabel, "Navigation label");
+  }
+  return ProjectSchema.parse(updated);
+}
+
+export function updateFormFieldDraft(
+  project: Project,
+  pageId: string,
+  fieldId: string,
+  label: string,
+): Project {
+  const updated = structuredClone(project);
+  const page = updated.pages.find((candidate) => candidate.id === pageId);
+  const field = page?.form?.fields.find((candidate) => candidate.id === fieldId);
+  if (!page || !field) throw new Error(`Field ${fieldId} was not found on page ${pageId}.`);
+
+  field.label = requiredDraft(label, "Field label");
+  field.key = slugify(field.label).replace(/-/g, "_");
+  return ProjectSchema.parse(updated);
+}
+
+export function updateIssueDraft(
+  project: Project,
+  issueId: string,
+  patch: Partial<{
+    title: string;
+    description: string;
+    given: string;
+    when: string;
+    then: string;
+  }>,
+): Project {
+  const updated = structuredClone(project);
+  const issue = updated.issues.find((candidate) => candidate.id === issueId);
+  if (!issue) throw new Error(`Issue ${issueId} was not found.`);
+
+  if (patch.title !== undefined) {
+    issue.title = requiredDraft(patch.title, "Issue title");
+    issue.label = issue.title;
+  }
+  if (patch.description !== undefined) {
+    issue.description = requiredDraft(patch.description, "Issue description");
+  }
+  if (patch.given !== undefined) {
+    issue.acceptance.given = requiredDraft(patch.given, "Given statement");
+  }
+  if (patch.when !== undefined) {
+    issue.acceptance.when = requiredDraft(patch.when, "When statement");
+  }
+  if (patch.then !== undefined) {
+    issue.acceptance.then = requiredDraft(patch.then, "Then statement");
+  }
+  return ProjectSchema.parse(updated);
+}

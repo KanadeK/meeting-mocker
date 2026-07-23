@@ -1,6 +1,6 @@
 export { DomainInputError } from "./errors";
 export { generateProject, type GenerateProjectOptions } from "./engine";
-export { renameEntity } from "./edit";
+export { renameEntity, updateFormFieldDraft, updateIssueDraft, updatePageDraft } from "./edit";
 export {
   ProjectSchema,
   type Action,
