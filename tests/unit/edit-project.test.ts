@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { generateProject, renameEntity, renderPrototypeHtml } from "@/domain";
+import {
+  generateProject,
+  renameEntity,
+  renderPrototypeHtml,
+  updateFormFieldDraft,
+  updateIssueDraft,
+  updatePageDraft,
+} from "@/domain";
 
 const notes = `# Refund workflow
 Roles: Customer, Support agent.
@@ -59,6 +66,84 @@ describe("renameEntity", () => {
     const project = generateProject(notes);
     expect(() => renameEntity(project, "object_missing", "Other")).toThrow(
       "Entity object_missing was not found",
+    );
+  });
+});
+
+describe("draft edits", () => {
+  it("updates page metadata, route, and navigation without changing source evidence", () => {
+    const project = generateProject(notes);
+    const page = project.pages[1]!;
+    const sourceBefore = structuredClone(project.source);
+    const updated = updatePageDraft(project, page.id, {
+      title: "Return intake",
+      description: "Collect and review a return case.",
+      navigationLabel: "Returns",
+    });
+
+    expect(updated.pages[1]).toMatchObject({
+      title: "Return intake",
+      label: "Return intake",
+      route: "/return-intake",
+      description: "Collect and review a return case.",
+      navigationLabel: "Returns",
+    });
+    expect(updated.source).toEqual(sourceBefore);
+    expect(project.pages[1]).toEqual(page);
+  });
+
+  it("updates form keys and every editable ticket field", () => {
+    const project = generateProject(notes);
+    const page = project.pages.find((candidate) => candidate.form)!;
+    const field = page.form!.fields[0]!;
+    const issue = project.issues[0]!;
+
+    const withField = updateFormFieldDraft(project, page.id, field.id, "Purchase reference");
+    const updated = updateIssueDraft(withField, issue.id, {
+      title: "Review a return",
+      description: "Inspect the submitted return case.",
+      given: "A return case exists.",
+      when: "The support agent reviews it.",
+      then: "The decision is recorded.",
+    });
+
+    expect(
+      updated.pages.find((candidate) => candidate.id === page.id)?.form?.fields[0],
+    ).toMatchObject({
+      label: "Purchase reference",
+      key: "purchase_reference",
+    });
+    expect(updated.issues[0]).toMatchObject({
+      title: "Review a return",
+      label: "Review a return",
+      description: "Inspect the submitted return case.",
+      acceptance: {
+        given: "A return case exists.",
+        when: "The support agent reviews it.",
+        then: "The decision is recorded.",
+      },
+    });
+  });
+
+  it("rejects empty values and unknown draft targets", () => {
+    const project = generateProject(notes);
+    const page = project.pages.find((candidate) => candidate.form)!;
+    const issue = project.issues[0]!;
+
+    expect(() => updatePageDraft(project, page.id, { title: " " })).toThrow(
+      "Page title cannot be empty",
+    );
+    expect(() => updatePageDraft(project, "page_missing", { title: "Other" })).toThrow(
+      "Page page_missing was not found",
+    );
+    expect(() => updateFormFieldDraft(project, page.id, "field_missing", "Other")).toThrow(
+      "Field field_missing was not found",
+    );
+    expect(() => updateIssueDraft(project, issue.id, { then: "" })).toThrow(
+      "Then statement cannot be empty",
+    );
+    expect(() => updateIssueDraft(project, "issue_missing", { title: "Other" })).toThrow(
+      "Issue issue_missing was not found",
     );
   });
 });
