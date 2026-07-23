@@ -6,8 +6,8 @@ Scan date: 2026-07-23
 
 `gh auth status` identified the configured account as `KanadeK`, but its local token was invalid.
 The exact-name and related-repository reads were therefore completed through GitHub's public Search
-REST API, the same public repository index used by `gh search repos`. Remote publication remains
-blocked until `gh auth status` succeeds.
+REST API, the same public repository index used by `gh search repos`. Account authorization is
+rechecked separately before any remote write.
 
 Queries covered the exact name `Meeting Mocker`, exact slug `meeting-mocker`, meeting-note
 generators, prototype generators, requirement tools, and acceptance-criteria generators.

@@ -14,8 +14,7 @@ body:
     id: reproduction
     attributes:
       label: Reproduction
-      description: Use synthetic or redacted notes only.
-      placeholder: List the exact steps and the smallest safe input.
+      description: List the exact steps and the smallest synthetic or redacted input.
     validations:
       required: true
   - type: input
