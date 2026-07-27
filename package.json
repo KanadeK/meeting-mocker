@@ -44,7 +44,7 @@
     "idb": "8.0.3",
     "marked": "18.0.7",
     "mermaid": "11.16.0",
-    "next": "16.2.11",
+    "next": "16.2.12",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "zod": "4.4.3"
@@ -56,7 +56,7 @@
     "@types/react-dom": "19.2.3",
     "@vitest/coverage-v8": "4.1.10",
     "eslint": "9.39.5",
-    "eslint-config-next": "16.2.11",
+    "eslint-config-next": "16.2.12",
     "fake-indexeddb": "6.2.5",
     "jsdom": "29.1.1",
     "prettier": "3.9.6",
@@ -64,9 +64,15 @@
     "typescript": "6.0.3",
     "vitest": "4.1.10"
   },
+  "overrides": {
+    "minimatch": "10.2.5",
+    "brace-expansion": "5.0.8",
+    "postcss": "8.5.23",
+    "sharp": "0.35.3"
+  },
   "allowScripts": {
     "esbuild@0.28.1": true,
-    "sharp@0.34.5": true,
+    "sharp@0.35.3": true,
     "unrs-resolver@1.12.2": true
   }
 }

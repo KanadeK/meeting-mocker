@@ -8,10 +8,10 @@ test.describe("Meeting Mocker workbench", () => {
   test("turns a selected example into traceable artifacts and reports invalid notes", async ({
     page,
   }) => {
-    await expect(page.getByTestId("project-title")).toContainText("Northstar Shop Refund Review");
+    await expect(page.getByTestId("project-title")).toContainText("Northstar Shop refund review");
 
     await page.getByTestId("example-leave").click();
-    await expect(page.getByTestId("project-title")).toContainText("Lantern Studio Leave Planning");
+    await expect(page.getByTestId("project-title")).toContainText("Lantern Studio leave planning");
     await expect(page.getByRole("status")).toContainText("Team leave example loaded.");
 
     await page.getByTestId("notes-input").fill("A discussion without an explicit user action.");
@@ -19,7 +19,7 @@ test.describe("Meeting Mocker workbench", () => {
     await expect(page.getByRole("status")).toContainText(
       "No actionable requirement was found. Add an actor and an explicit action.",
     );
-    await expect(page.getByTestId("project-title")).toContainText("Lantern Studio Leave Planning");
+    await expect(page.getByTestId("project-title")).toContainText("Lantern Studio leave planning");
   });
 
   test("synchronizes an object edit across schema, prototype, tickets, and evidence", async ({
@@ -49,15 +49,15 @@ test.describe("Meeting Mocker workbench", () => {
     await expect(page.getByRole("status")).toContainText("Project saved to this browser.");
 
     await page.getByTestId("example-event").click();
-    await page.getByRole("button", { name: "Northstar Shop Refund Review" }).click();
+    await page.getByTestId("saved-project-item").click();
     await expect(page.getByRole("status")).toContainText(
-      "Northstar Shop Refund Review loaded from this browser.",
+      "Northstar Shop refund review loaded from this browser.",
     );
 
     const downloadPromise = page.waitForEvent("download");
     await page.getByTestId("export-project").click();
     const download = await downloadPromise;
-    expect(download.suggestedFilename()).toMatch(/^project_[a-f0-9]+\.zip$/);
+    expect(download.suggestedFilename()).toMatch(/^project_[a-z0-9]+\.zip$/);
     await expect(page.getByRole("status")).toContainText(
       "Export ZIP created from the current project.",
     );

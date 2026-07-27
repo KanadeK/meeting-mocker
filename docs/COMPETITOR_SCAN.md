@@ -1,24 +1,24 @@
 # Public repository competitor scan
 
-Scan date: 2026-07-23
+Initial sample: 2026-07-23. Exact-name verification refreshed: 2026-07-27.
 
 ## Method and naming decision
 
-`gh auth status` identified the configured account as `KanadeK`, but its local token was invalid.
-The exact-name and related-repository reads were therefore completed through GitHub's public Search
-REST API, the same public repository index used by `gh search repos`. Account authorization is
-rechecked separately before any remote write.
+The authenticated `KanadeK` GitHub CLI was used for the refresh. Exact-name and exact-slug searches
+now return this repository plus one unrelated historical long-name result; there is no other
+`meeting-mocker` repository. Generic keyword queries are intentionally treated as discovery signals,
+not evidence of direct competition, because they are dominated by broad curated lists.
 
 Queries covered the exact name `Meeting Mocker`, exact slug `meeting-mocker`, meeting-note
 generators, prototype generators, requirement tools, and acceptance-criteria generators.
 
-- Exact name: 0 results.
-- Exact slug: no exact repository match. One unrelated long name contained the query terms.
-- Decision: keep `Meeting Mocker` and `meeting-mocker`.
+- Exact name / slug: no pre-existing exact competitor; this repository is now the canonical match.
+- Decision: retain `Meeting Mocker` and `meeting-mocker`.
 
 ## Relevant sample
 
-Stars and update timestamps are point-in-time GitHub search values.
+Stars and update timestamps below are a point-in-time 2026-07-23 public-search sample, retained as
+comparative context rather than a claim of exhaustive current market coverage.
 
 | Repository                                                                                                                                | Stars | Updated (UTC) | Main capability                                                 | Overlap with Meeting Mocker                                                                        |
 | ----------------------------------------------------------------------------------------------------------------------------------------- | ----: | ------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
