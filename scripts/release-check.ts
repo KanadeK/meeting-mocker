@@ -6,7 +6,9 @@ import { promisify } from "node:util";
 
 const execFile = promisify(execFileCallback);
 const expectedIdentity = "KanadeK <121669563+KanadeK@users.noreply.github.com>";
-const npmExecutable = process.platform === "win32" ? "npm.cmd" : "npm";
+const npmCommand = process.platform === "win32" ? process.execPath : "npm";
+const npmPrefixArgs =
+  process.platform === "win32" && process.env.npm_execpath ? [process.env.npm_execpath] : [];
 
 async function run(command: string, args: string[]): Promise<string> {
   const { stdout, stderr } = await execFile(command, args, {
@@ -100,8 +102,8 @@ if (/^Co-authored-by:/im.test(bodyOutput)) {
   throw new Error("Co-author trailers are not permitted in this release history.");
 }
 
-await run(npmExecutable, ["run", "scan:secrets"]);
-await run(npmExecutable, ["run", "verify"]);
+await run(npmCommand, [...npmPrefixArgs, "run", "scan:secrets"]);
+await run(npmCommand, [...npmPrefixArgs, "run", "verify"]);
 
 const checksumFile = resolve("dist-release", "SHA256SUMS.txt");
 const checksumText = await readFile(checksumFile, "utf8");

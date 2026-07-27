@@ -473,7 +473,11 @@ export function Workbench({ examples, initialProject, readOnlyDemo }: WorkbenchP
               <ul>
                 {savedProjects.map((saved) => (
                   <li key={saved.id}>
-                    <button type="button" onClick={() => void loadProject(saved.id)}>
+                    <button
+                      data-testid="saved-project-item"
+                      type="button"
+                      onClick={() => void loadProject(saved.id)}
+                    >
                       <strong>{saved.title}</strong>
                       <span>
                         {saved.pageCount} pages, {saved.issueCount} tickets
