@@ -4,7 +4,7 @@
   "type": "module",
   "private": false,
   "description": "Turn meeting notes into editable low-fidelity prototypes, schemas, tickets, and acceptance drafts.",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "author": "KanadeK",
   "repository": {
     "type": "git",

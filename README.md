@@ -7,7 +7,7 @@ form schemas, tickets, and Given/When/Then acceptance criteria.
 
 [![CI](https://github.com/KanadeK/meeting-mocker/actions/workflows/ci.yml/badge.svg)](https://github.com/KanadeK/meeting-mocker/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/KanadeK/meeting-mocker)](https://github.com/KanadeK/meeting-mocker/releases/latest)
-[![License: MIT](https://img.shields.io/badge/License-MIT-2f5d50.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![Status: v0.1.0](https://img.shields.io/badge/status-v0.1.0-b5523b.svg)](CHANGELOG.md)
 
 ![Meeting Mocker workbench generated from the synthetic refund example](docs/assets/meeting-mocker-workbench.png)
@@ -263,4 +263,4 @@ files use the documented schema version.
 
 ## License
 
-[MIT](LICENSE) © KanadeK
+[MITNC-1.0](LICENSE) © KanadeK
